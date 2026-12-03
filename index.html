@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Holy Knight Lady — Second Life</title>
+  <link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+  <div id="w">
+    <canvas id="c"></canvas>
+    <div id="vg"></div><div id="hf"></div>
+    <div id="hud">
+      <div id="pt"></div>
+      <div id="bars">
+        <div class="b hp" id="bhp"><i id="hp"></i></div>
+        <div class="b fp" id="bfp"><i id="fp"></i></div>
+        <div class="b st" id="bst"><i id="st"></i></div>
+      </div>
+      <div id="boss">
+        <span id="bn"></span><span id="ba"></span>
+        <div class="bb"><i id="bh"></i></div>
+        <div class="bb pb"><i id="bp"></i></div>
+      </div>
+      <div id="lb">⚓ Aparar</div>
+      <div id="sl">
+        <div class="s">🛡️<small>F</small></div>
+        <div class="s">🧪<b id="fh"></b><small>R</small></div>
+        <div class="s">💧<b id="ff"></b><small>T</small></div>
+        <div class="s">🌑<small>L</small></div>
+        <div class="s">🌀<small>G</small></div>
+      </div>
+      <div id="rn">✦ <span id="rv">0</span></div>
+      <div id="lk"></div>
+    </div>
+    <div id="msg"></div><div id="ban"></div>
+    <div id="tc">
+      <button data-c="KeyJ">⚔️</button>
+      <button data-c="KeyK">💥</button>
+      <button data-c="Space" aria-label="Pular (Espaço)" title="Pular (Espaço)">⤴</button>
+      <button data-c="KeyF">🛡️</button>
+      <button data-c="KeyR">🧪</button>
+      <button data-c="KeyT">💧</button>
+      <button data-c="KeyL">🌑</button>
+      <button data-c="KeyG">🌀</button>
+      <button data-c="KeyQ" type="button" aria-label="Travar mira no oponente (Q)" aria-pressed="false" title="Travar mira no oponente (Q)">🎯</button>
+      <button data-c="KeyE">E</button>
+      <button data-c="KeyV" aria-label="Rolar (V)" title="Rolar (V)">💨</button>
+      <button data-c="Tab">🔄</button>
+    </div>
+    <div id="ov"></div><div id="dlg"></div>
+    <div id="load-error" role="alert" hidden></div>
+  </div>
+
+  <script>
+    window.addEventListener('error', function (event) {
+      var message = event.message || 'Não foi possível iniciar o jogo.';
+      if (message.indexOf('THREE') !== -1 || message.indexOf('WebGL') !== -1) {
+        message = 'Não foi possível iniciar os gráficos 3D. Atualize o navegador e verifique se a aceleração de hardware está ativada.';
+      }
+      var panel = document.getElementById('load-error');
+      if (panel) {
+        panel.textContent = 'Falha ao carregar o jogo: ' + message;
+        panel.hidden = false;
+      }
+    });
+  </script>
+  <script src="three.min.js" defer></script>
+  <script src="game.js?v=27" defer></script>
+  <script src="bosses.js?v=13" defer></script>
+  <script src="features.js?v=9" defer></script>
+  <script src="extras.js?v=1" defer></script>
+  <script src="graphics.js?v=3" defer></script>
+</body>
+</html>

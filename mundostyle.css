@@ -1,0 +1,239 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+#canvas-container {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* UI Overlay */
+.ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.info-panel {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 20px 30px;
+    border-radius: 15px;
+    border: 2px solid #c9a063;
+    color: #fff;
+    pointer-events: auto;
+    min-width: 300px;
+}
+
+.info-panel h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #c9a063, #f0d59e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.info-panel p {
+    color: #b8b8b8;
+    font-size: 14px;
+}
+
+.control-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.control-panel button {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    border: 2px solid #c9a063;
+    color: #c9a063;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    min-width: 220px;
+    text-align: left;
+}
+
+.control-panel button:hover {
+    background: #c9a063;
+    color: #000;
+    transform: translateX(-5px);
+    box-shadow: 0 5px 15px rgba(201, 160, 99, 0.3);
+}
+
+.stats-panel {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid #c9a063;
+    color: #fff;
+    pointer-events: auto;
+    min-width: 280px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0;
+    padding: 8px;
+    border-radius: 5px;
+    background: rgba(201, 160, 99, 0.1);
+}
+
+.stat-label {
+    color: #c9a063;
+    font-weight: bold;
+}
+
+.stat-value {
+    color: #fff;
+    font-family: monospace;
+}
+
+/* Loading Screen */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+#loading-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(201, 160, 99, 0.3);
+    border-top-color: #c9a063;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+#loading-screen p {
+    color: #c9a063;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .info-panel {
+        width: 90%;
+        padding: 15px;
+    }
+    
+    .info-panel h1 {
+        font-size: 22px;
+    }
+    
+    .control-panel {
+        right: 50%;
+        transform: translateX(50%);
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .control-panel button {
+        min-width: auto;
+        padding: 10px 16px;
+        font-size: 12px;
+    }
+    
+    .stats-panel {
+        width: 90%;
+    }
+}
+
+/* Animações de transição */
+.control-panel button {
+    transform-origin: left center;
+}
+
+.control-panel button::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, #c9a063, transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.control-panel button:hover::before {
+    opacity: 1;
+}
+
+/* Tooltip customizado */
+.control-panel button[data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 105%;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #c9a063;
+    color: #000;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.control-panel button[data-tooltip]:hover::before {
+    opacity: 1;
+}
